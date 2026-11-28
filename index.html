@@ -56,7 +56,7 @@ html,body{margin:0;height:100%;background:#000;color:#fff;font:16px/1.45 -apple-
 #aimpad{position:absolute;inset:0;touch-action:none}
 #aimb.on{background:#ffd34d;color:#1d1a17}
 .papago{display:block;margin:10px 0 0;text-align:center;background:#1ec800;color:#fff;font-weight:800;border-radius:12px;padding:11px;text-decoration:none}
-#food,#talk{white-space:nowrap;pointer-events:auto;border:0;background:rgba(255,255,255,.16);color:#fff;font-weight:800;font-size:13px;font-family:inherit;border-radius:999px;min-height:34px;padding:0 12px;margin-right:8px}
+#food,#recs,#talk{white-space:nowrap;pointer-events:auto;border:0;background:rgba(255,255,255,.16);color:#fff;font-weight:800;font-size:13px;font-family:inherit;border-radius:999px;min-height:34px;padding:0 12px;margin-right:8px}
 .pcat{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.pcat button{border:0;border-radius:999px;background:#e9e2d8;font-weight:800;font-size:14px;font-family:inherit;min-height:38px;padding:0 14px;color:#1d1a17}.pcat button.on{background:#c8102e;color:#fff}
 .plist{display:grid;gap:6px}.pr2{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1px solid #e6ddd2;background:#fff;border-radius:12px;padding:10px 14px;font-family:inherit;color:#1d1a17}.pr2 .hz{font-size:21px;font-weight:700}.pr2 span+span{font-size:14px;color:#6b625a}
 #show{position:fixed;inset:0;z-index:20;background:#fff;color:#111;display:flex;flex-direction:column;justify-content:center;padding:24px calc(env(safe-area-inset-right) + 22px) calc(env(safe-area-inset-bottom) + 24px) calc(env(safe-area-inset-left) + 22px);text-align:center}
@@ -268,11 +268,32 @@ em{font-style:normal;font-size:11px;background:#e9e2d8;color:#6b625a;border-radi
 .fdi .fdb a,.fdi .fdb button{border:1px solid #ddd;background:#fff;color:#111;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;text-decoration:none}
 .fdi .fds{color:#c8102e;font-weight:700;font-size:13px}
 #myloc{border:0;background:none;color:#c8102e;font:inherit;font-size:13px;font-weight:700;padding:0;margin-left:6px}
+
+.tasteb{display:block;width:100%;margin:10px 0 0;min-height:44px;border:1px solid #c8102e;border-radius:12px;background:#fff;color:#c8102e;font:inherit;font-size:15px;font-weight:800}
+.tasteb.on{background:#c8102e;color:#fff}
+.fdi .fdb button.on{background:#c8102e;color:#fff;border-color:#c8102e}
+.stars{display:flex;gap:6px}.stars button{border:0;background:none;font-size:34px;color:#ddd;padding:0 2px;line-height:1}.stars button.on{color:#f5a623}
+#tnote{width:100%;box-sizing:border-box;border:1px solid #ddd;border-radius:10px;padding:10px 12px;font:inherit;font-size:16px}
+.tph img{display:block;max-width:100%;max-height:260px;border-radius:12px;margin-bottom:8px}
+.tpl,.bk label{display:inline-block;border:1px solid #ddd;border-radius:10px;padding:8px 12px;font-size:14px;color:#111}
+.tpl input,.bk input{display:none}
+.tdel{margin-top:8px;width:100%;min-height:40px;border:0;background:none;color:#999;font:inherit;font-size:14px}
+.setr{border:1px solid #ddd;background:#fff;border-radius:10px;padding:9px 12px;font:inherit;font-size:15px;color:#111}
+.recb{margin-top:6px}
+.rgp{border-top:1px solid #f0f0f0;padding:12px 0}.rgt{display:flex;justify-content:space-between;font-size:15px}.rgt span{color:#888}
+.bar{height:6px;background:#f0f0f0;border-radius:3px;margin:6px 0 8px;overflow:hidden}.bar i{display:block;height:100%;background:#c8102e}
+.rgc{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid #ddd;background:#fff;border-radius:999px;padding:5px 10px;font:inherit;font-size:13px;color:#555}.chip.on{background:#fff3f4;border-color:#c8102e;color:#c8102e;font-weight:700}
+.rf{display:flex;gap:12px;border-top:1px solid #f0f0f0;padding:12px 0;cursor:pointer}
+.rfi{flex:none;width:72px;height:72px;border-radius:10px;background:#f3f3f3 center/cover}
+.rft p{margin:0}.rft .hz{font-size:18px}.rs{color:#f5a623;font-size:14px}.rs span{color:#ddd}.rn{font-size:14px;color:#333;margin-top:2px!important}.rd{font-size:12px;color:#999;margin-top:2px!important}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px}
+.cgc{border:1px solid #eee;background:#fff;border-radius:10px;padding:6px 0;display:flex;flex-direction:column;align-items:center;font:inherit;color:#111}.cgc .hz{font-size:24px}.cgc i{font-style:normal;font-size:12px;color:#888}
+.bk{display:flex;gap:8px;margin-top:18px;border-top:1px solid #f0f0f0;padding-top:12px}.bk button{border:1px solid #ddd;background:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-size:14px}
 </style>
 </head>
 <body>
 <div id="stage"><video id="v" playsinline muted autoplay></video><img id="still" hidden alt=""><div id="aimpad" hidden></div><div id="layer"></div><div id="aim" hidden><i></i><i></i><i></i><i></i></div><div id="aimc" hidden></div></div>
-<div id="top"><h1 data-t="title">한자 카메라</h1><button id="loc" type="button"></button><button id="rate" type="button">¥1=₩200.6</button><button id="food" type="button">먹거리</button><button id="talk" type="button" data-t="show">보여주기</button><button id="share" type="button" data-t="share" hidden>공유</button><span class="lg"><span class="t1">1성</span> <span class="t2">2성</span> <span class="t3">3성</span> <span class="t4">4성</span></span></div>
+<div id="top"><h1 data-t="title">한자 카메라</h1><button id="loc" type="button"></button><button id="rate" type="button" hidden>¥1=₩200.6</button><button id="food" type="button">먹거리</button><button id="recs" type="button">기록</button><button id="talk" type="button" data-t="show">보여주기</button><button id="share" type="button" data-t="share" hidden>공유</button><span class="lg"><span class="t1">1성</span> <span class="t2">2성</span> <span class="t3">3성</span> <span class="t4">4성</span></span></div>
 <div id="st" role="status" hidden></div>
 <div id="bar">
   <p id="count" data-t="point">한자에 카메라를 비춰 보세요</p>
